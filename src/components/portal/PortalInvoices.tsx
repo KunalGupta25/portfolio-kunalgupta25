@@ -30,11 +30,11 @@ export function PortalInvoices() {
           </span>
           <span className="text-muted-foreground">
             Total billed:{' '}
-            <span className="font-semibold text-foreground">\u20b92,90,000</span>
+            <span className="font-semibold text-foreground">₹2,90,000</span>
           </span>
           <span className="text-muted-foreground">
             Outstanding:{' '}
-            <span className="font-semibold text-foreground">\u20b90 — all paid</span>
+            <span className="font-semibold text-foreground">₹0 — all paid</span>
           </span>
         </div>
         <Button size="sm" variant="secondary" className="h-9" onClick={handleDownloadAll}>

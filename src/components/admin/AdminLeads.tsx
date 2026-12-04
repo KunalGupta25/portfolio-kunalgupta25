@@ -72,7 +72,7 @@ export function AdminLeads() {
       name: form.name.trim(),
       company: form.company.trim(),
       service: form.service,
-      value: value ? `\u20b9${value}` : '\u20b9\u2014',
+      value: value ? `₹${value}` : '₹—',
       status: form.status,
       lastActivity: 'Just now',
     }
@@ -159,7 +159,7 @@ export function AdminLeads() {
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="lead-value">Value (\u20b9)</Label>
+                  <Label htmlFor="lead-value">Value (₹)</Label>
                   <Input
                     id="lead-value"
                     inputMode="numeric"
