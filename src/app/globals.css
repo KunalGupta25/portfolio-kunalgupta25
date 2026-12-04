@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-schibsted);
+  --font-serif: var(--font-newsreader);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Static brand palette tokens (theme-independent, for decorative gradients) */
+@theme {
+  --color-mist: #e3eae5;
+  --color-pine: #1d5b47;
+  --color-fir: #14432f;
+  --color-brass: #8f5c0d;
+  --color-bronze: #6e4a17;
+  --color-ink: #10201a;
+  --color-night: #0a120e;
+  --color-celadon: #b9d8c6;
+  --color-cloud: #def0e7;
+  --color-mint: #6fcfac;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Mist & Pine light theme */
+  --background: #f1f4f1;
+  --foreground: #16211c;
+  --card: #ffffff;
+  --card-foreground: #16211c;
+  --popover: #ffffff;
+  --popover-foreground: #16211c;
+  --primary: #1d5b47;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eae5;
+  --secondary-foreground: #14432f;
+  --muted: #e7ede9;
+  --muted-foreground: #52645b;
+  --accent: #dde8e1;
+  --accent-foreground: #14432f;
+  --destructive: #b3372e;
+  --border: #d8e2db;
+  --input: #d8e2db;
+  --ring: #1d5b47;
+  --chart-1: #1d5b47;
+  --chart-2: #8f5c0d;
+  --chart-3: #14432f;
+  --chart-4: #4e8c6f;
+  --chart-5: #52645b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #16211c;
+  --sidebar-primary: #1d5b47;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3eae5;
+  --sidebar-accent-foreground: #14432f;
+  --sidebar-border: #d8e2db;
+  --sidebar-ring: #1d5b47;
+
+  /* Decorative tokens */
+  --mist: #e3eae5;
+  --fir: #14432f;
+  --pine: #1d5b47;
+  --celadon: #b9d8c6;
+  --brass: #8f5c0d;
+  --cloud: #def0e7;
+  --night: #0a120e;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(16, 32, 26, 0.06);
+  --shadow-lift: 0 16px 32px rgba(16, 32, 26, 0.12);
+  --shadow-cta: 0 6px 18px rgba(29, 91, 71, 0.25);
+}
+
+.dark {
+  /* Deep Moss dark theme */
+  --background: #0c120f;
+  --foreground: #e1ebe4;
+  --card: #131c17;
+  --card-foreground: #e1ebe4;
+  --popover: #18241e;
+  --popover-foreground: #e1ebe4;
+  --primary: #6fcfac;
+  --primary-foreground: #0c120f;
+  --secondary: #1c2822;
+  --secondary-foreground: #b9d8c6;
+  --muted: #1c2822;
+  --muted-foreground: #8fa79b;
+  --accent: #223029;
+  --accent-foreground: #b9d8c6;
+  --destructive: #e5484d;
+  --border: #2a3a32;
+  --input: #2a3a32;
+  --ring: #6fcfac;
+  --chart-1: #6fcfac;
+  --chart-2: #b9d8c6;
+  --chart-3: #2f6b52;
+  --chart-4: #c99b4a;
+  --chart-5: #8fa79b;
+  --sidebar: #131c17;
+  --sidebar-foreground: #e1ebe4;
+  --sidebar-primary: #6fcfac;
+  --sidebar-primary-foreground: #0c120f;
+  --sidebar-accent: #223029;
+  --sidebar-accent-foreground: #b9d8c6;
+  --sidebar-border: #2a3a32;
+  --sidebar-ring: #6fcfac;
+
+  /* Decorative tokens */
+  --mist: #1c2822;
+  --fir: #b9d8c6;
+  --pine: #6fcfac;
+  --celadon: #b9d8c6;
+  --brass: #c99b4a;
+  --cloud: #e1ebe4;
+  --night: #0a120e;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(4, 8, 6, 0.5);
+  --shadow-lift: 0 16px 36px rgba(4, 8, 6, 0.65);
+  --shadow-cta: 0 0 24px rgba(111, 207, 172, 0.25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Bricolage Grotesque for headings — characterful display grotesque */
+  .font-display {
+    font-family: var(--font-bricolage), "Arial", "Helvetica Neue", sans-serif;
+  }
+
+  /* Newsreader italic serif accent for editorial subtitles */
+  .font-display-italic {
+    font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    font-style: italic;
+  }
+
+  /* Uppercase letterspaced eyebrow label */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-primary;
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1;
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Static soft shadows */
+  .shadow-warm {
+    box-shadow: 0 12px 32px rgba(16, 32, 26, 0.08);
+  }
+  .shadow-dusk {
+    box-shadow: 0 12px 32px rgba(4, 8, 6, 0.55);
+  }
+
+  /* CTA glow — subtle in light, mint glow in dark */
+  .cta-glow {
+    box-shadow: 0 6px 18px rgba(29, 91, 71, 0.22);
+  }
+  .dark .cta-glow {
+    box-shadow: 0 0 24px rgba(111, 207, 172, 0.25);
+  }
+
+  /* Soft ambient glow blobs for decorative backgrounds */
+  .glow-blob {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+  }
+
+  /* Thin custom scrollbar for scrollable areas */
+  .nice-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .nice-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .nice-scrollbar::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--primary) 40%, transparent);
+    border-radius: 9999px;
+  }
+}
