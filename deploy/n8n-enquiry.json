@@ -1,0 +1,58 @@
+{
+  "name": "Portfolio enquiry notification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-enquiry",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a387569b-e231-414c-808a-195ba9531839",
+      "name": "Portfolio webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "76da78b4-ee45-48a9-ab24-2046e4a822b2"
+    },
+    {
+      "parameters": {
+        "fromEmail": "replace-with-verified-sender@example.com",
+        "toEmail": "replace-with-owner@example.com",
+        "subject": "={{ 'Portfolio ' + $json.body.kind + ' \u00b7 ' + $json.body.id }}",
+        "emailFormat": "text",
+        "text": "={{ 'Submission ID: ' + $json.body.id + '\\n' + JSON.stringify($json.body.data, null, 2) }}",
+        "options": {}
+      },
+      "id": "41a50fe0-5ae2-4cd4-bfb5-a649d3e67649",
+      "name": "Email the portfolio owner",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Portfolio webhook": {
+      "main": [
+        [
+          {
+            "node": "Email the portfolio owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

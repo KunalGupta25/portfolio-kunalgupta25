@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 export interface Crumb {
   label: string
-  /** Hash route, e.g. "#/projects". Omit for the current page. */
+  /** Hash route, e.g. "/projects". Omit for the current page. */
   href?: string
 }
 
@@ -19,7 +19,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb" className={cn('flex flex-wrap items-center gap-1 text-sm', className)}>
       <a
-        href="#/home"
+        href="/"
         className="flex h-8 min-w-8 items-center gap-1 rounded px-1.5 text-muted-foreground transition-colors hover:text-foreground"
         aria-label="Home"
       >

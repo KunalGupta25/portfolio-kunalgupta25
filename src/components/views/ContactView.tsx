@@ -1,5 +1,9 @@
 'use client'
 
+import {useEnquiry} from '@/hooks/useEnquiry'
+
+import { useContent } from '@/components/cms/Content'
+
 import { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -29,7 +33,6 @@ import {
 } from '@/components/ui/select'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { contact } from '@/content/site'
 
 /* ------------------------------- Validation ------------------------------- */
 
@@ -55,32 +58,6 @@ const PROJECT_TYPES = [
 
 /* ------------------------------ Reach links ------------------------------- */
 
-const reachLinks = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: contact.email,
-    href: `mailto:${contact.email}`,
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/kunalgupta25',
-    href: 'https://www.linkedin.com/in/kunalgupta25',
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'github.com/kunalgupta25',
-    href: 'https://github.com/kunalgupta25',
-  },
-  {
-    icon: Twitter,
-    label: 'X / Twitter',
-    value: '@kunalgupta25',
-    href: 'https://x.com/kunalgupta25',
-  },
-]
 
 const expectations = [
   {
@@ -132,7 +109,13 @@ function FieldError({ message }: { message?: string }) {
 /* ------------------------------- Contact view ----------------------------- */
 
 export function ContactView() {
-  const [sending, setSending] = useState(false)
+  const {send,sending}=useEnquiry()
+  const { headings, contact, socials } = useContent()
+  const reachLinks = [
+    ...(contact.email ? [{label:'Email', value:contact.email, href:'mailto:'+contact.email, icon:Mail}] : []),
+    ...(contact.phone ? [{label:'Phone', value:contact.phone, href:'tel:'+contact.phone, icon:Mail}] : []),
+    ...socials.links.map(link => ({...link, value:link.href, icon:link.label === 'GitHub' ? Github : Linkedin})),
+  ]
 
   const {
     register,
@@ -151,12 +134,9 @@ export function ContactView() {
   })
 
 
-  const onSubmit = async (_values: ContactFormValues) => {
-    setSending(true)
-    // Simulated send — the production site posts to a mail/CRM endpoint.
-    await new Promise((resolve) => setTimeout(resolve, 700))
-    setSending(false)
-    toast.success("Message sent — I'll reply within 24 hours")
+  const onSubmit = async (values: ContactFormValues) => {
+    if (!await send({kind:'contact',...values})) return
+    toast.success('Your message has been received.')
     reset()
   }
 
@@ -170,16 +150,8 @@ export function ContactView() {
         />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-14 md:pt-20">
           <Reveal>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Let&apos;s Work Together —{' '}
-              <span className="text-primary">
-                Have a project, idea, or question?
-              </span>
-            </h1>
-            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Tell me what you are building — or what you need built — and I will get back to
-              you with a clear next step.
-            </p>
+            <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{headings.contact.heading}</h1>
+            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">{headings.contact.intro}</p>
           </Reveal>
         </div>
       </section>
@@ -195,7 +167,7 @@ export function ContactView() {
                   Send a Message
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Fill this in and it lands straight in my inbox.
+                  Send your project details and a reply email.
                 </p>
 
                 <form

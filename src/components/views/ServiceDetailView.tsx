@@ -1,15 +1,17 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { Check, CircleUser, ClipboardCheck, ListChecks } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { getServiceBySlug } from '@/content/services-detail'
 
 export function ServiceDetailView({ slug }: { slug: string }) {
-  const service = getServiceBySlug(slug)
+  const { services } = useContent()
+  const service = services.find(p => p.slug === slug)
 
   if (!service) {
     return (
@@ -20,7 +22,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
         <p className="max-w-md text-muted-foreground">
           Explore the services I offer to find what you need.
         </p>
-        <ArrowButton href="#/services">View All Services</ArrowButton>
+        <ArrowButton href="/services">View All Services</ArrowButton>
       </section>
     )
   }
@@ -33,7 +35,7 @@ export function ServiceDetailView({ slug }: { slug: string }) {
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs
-              items={[{ label: 'Services', href: '#/services' }, { label: service.title }]}
+              items={[{ label: 'Services', href: '/services' }, { label: service.title }]}
               className="mb-8"
             />
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary cta-glow">
@@ -48,10 +50,10 @@ export function ServiceDetailView({ slug }: { slug: string }) {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ArrowButton href="#/start-project" glow>
+              <ArrowButton href="/start-project" glow>
                 Start Your Project
               </ArrowButton>
-              <ArrowButton href="#/book-consultation" variant="secondary">
+              <ArrowButton href="/book-consultation" variant="secondary">
                 Book a Consultation
               </ArrowButton>
             </div>
@@ -154,10 +156,10 @@ export function ServiceDetailView({ slug }: { slug: string }) {
             ))}
           </div>
           <Reveal className="mt-10 flex flex-wrap gap-3">
-            <ArrowButton href="#/start-project" glow>
+            <ArrowButton href="/start-project" glow>
               Start Your Project
             </ArrowButton>
-            <ArrowButton href="#/book-consultation" variant="secondary">
+            <ArrowButton href="/book-consultation" variant="secondary">
               Book a Consultation
             </ArrowButton>
           </Reveal>

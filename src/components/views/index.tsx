@@ -1,7 +1,6 @@
 'use client'
 
 import { AboutView } from '@/components/views/AboutView'
-import { AdminView } from '@/components/admin/AdminView'
 import { AILabView } from '@/components/views/AILabView'
 import { AutomationDetailView } from '@/components/views/AutomationDetailView'
 import { AutomationLabView } from '@/components/views/AutomationLabView'
@@ -24,9 +23,9 @@ import { TermsView } from '@/components/views/TermsView'
 /**
  * SPA route switch. The first hash segment decides the view; the second
  * segment (when present) is a slug for detail views.
- * Routes: #/home, #/about, #/recruiters, #/projects/[slug], #/services/[slug],
- * #/automation-lab/[slug], #/ai-lab, #/blog/[slug], #/contact, #/start-project,
- * #/book-consultation, #/privacy, #/terms, #/portal, #/admin.
+ * Routes: /, /about, /recruiters, /projects/[slug], /services/[slug],
+ * /automation-lab/[slug], /ai-lab, /blog/[slug], /contact, /start-project,
+ * /book-consultation, /privacy, /terms, /portal, /admin.
  * All other routes render a placeholder until their build phase lands.
  */
 export function RouteSwitch({ segments }: { segments: string[] }) {
@@ -62,8 +61,6 @@ export function RouteSwitch({ segments }: { segments: string[] }) {
       return <TermsView />
     case 'portal':
       return <PortalView />
-    case 'admin':
-      return <AdminView />
     default:
       return <PlaceholderView route={root} />
   }

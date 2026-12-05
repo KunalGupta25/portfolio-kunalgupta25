@@ -12,11 +12,11 @@
  * - Login attempts are rate limited per email with rate-limiter-flexible
  *   (memory limiter is fine for the single-container Dokploy deployment).
  *
- * Generate the hash with:  bun scripts/hash-password.ts '<password>'
+ * Generate the hash with:  node deploy/credentials.mjs
  */
 import { randomBytes } from 'crypto'
 
-import { hash, verify } from '@node-rs/argon2'
+import { verify } from '@node-rs/argon2'
 import type { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { RateLimiterMemory } from 'rate-limiter-flexible'
@@ -55,7 +55,9 @@ export async function verifyAdminCredentials(
   password: string,
 ): Promise<{ email: string } | null> {
   const expectedEmail = adminEmail()
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH_B64
+    ? Buffer.from(process.env.ADMIN_PASSWORD_HASH_B64, 'base64').toString('utf8')
+    : process.env.ADMIN_PASSWORD_HASH
 
   if (!expectedEmail || !passwordHash) {
     console.error(
@@ -118,7 +120,7 @@ export const authOptions: NextAuthOptions = {
         try {
           await loginLimiter.consume(email.trim().toLowerCase(), 1)
         } catch {
-          console.warn(`[auth] rate limit exceeded for ${email}`)
+          console.warn('[auth] Login rate limit reached')
           return null
         }
 

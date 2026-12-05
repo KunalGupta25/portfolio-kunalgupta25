@@ -1,12 +1,14 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { MessageSquareCode } from 'lucide-react'
 import { Reveal } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
-import { ideaBannerCopy } from '@/content/site'
 
 /** End-of-page CTA banner. Sage gradient in light theme, moss glow in dark. */
 export function IdeaBanner() {
+  const { ideaBannerCopy } = useContent()
   return (
     <Reveal className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 md:py-20">
       <div
@@ -28,7 +30,7 @@ export function IdeaBanner() {
             </h2>
           </div>
           <p className="text-muted-foreground">{ideaBannerCopy.copy}</p>
-          <ArrowButton href="#/start-project" glow>
+          <ArrowButton href="/start-project" glow>
             {ideaBannerCopy.cta}
           </ArrowButton>
         </div>

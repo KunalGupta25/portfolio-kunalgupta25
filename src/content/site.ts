@@ -47,29 +47,29 @@ export interface ContactInfo {
 /* ---------------------------------- Nav ----------------------------------- */
 
 export const navLinks: NavLink[] = [
-  { label: 'Home', href: '#/home' },
-  { label: 'Projects', href: '#/projects' },
-  { label: 'Services', href: '#/services' },
-  { label: 'AI Lab', href: '#/ai-lab' },
-  { label: 'Blog', href: '#/blog' },
-  { label: 'About', href: '#/about' },
-  { label: 'For Recruiters', href: '#/recruiters' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'AI Lab', href: '/ai-lab' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'For Recruiters', href: '/recruiters' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const footerServiceLinks: NavLink[] = [
-  { label: 'Business Website Development', href: '#/services/business-website-development' },
-  { label: 'AI Automation', href: '#/services/ai-automation' },
-  { label: 'White-Label Development', href: '#/services/white-label-development' },
+  { label: 'Business Website Development', href: '/services/business-website-development' },
+  { label: 'AI Automation', href: '/services/ai-automation' },
+  { label: 'White-Label Development', href: '/services/white-label-development' },
 ]
 
 export const footerQuickLinks: NavLink[] = [
-  { label: 'Home', href: '#/home' },
-  { label: 'Projects', href: '#/projects' },
-  { label: 'About', href: '#/about' },
-  { label: 'For Recruiters', href: '#/recruiters' },
-  { label: 'Automation Lab', href: '#/automation-lab' },
-  { label: 'Contact', href: '#/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+  { label: 'For Recruiters', href: '/recruiters' },
+  { label: 'Automation Lab', href: '/automation-lab' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 /* -------------------------------- Services -------------------------------- */
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     title: 'NoteRootAI',
     subtitle: 'Knowledge Management',
     description:
-      'An office-first knowledge management app that captures, organizes and connects ideas with AI. Offline-first by design.',
+      'An offline-first knowledge management app that captures, organizes and connects ideas with AI. Offline-first by design.',
     tags: ['Offline-first AI', 'Productivity', 'Knowledge'],
     coverGradient: 'from-ink via-fir to-pine',
     glyph: '<notes/>',
@@ -176,7 +176,7 @@ export interface EducationItem {
 export const education: EducationItem[] = [
   {
     title: 'B.Tech, Computer Science and Engineering',
-    institution: 'National Institute of Technology (NIT)',
+    institution: 'Parul University, Vadodara',
     period: '2023 – 2027',
     detail: 'Undergraduate degree, graduating in 2027.',
   },
@@ -227,7 +227,7 @@ export const contact: ContactInfo = {
   email: 'kunal@kunalgupta25.me',
   location: 'India',
   availability: 'Internship – Full-time from 2027',
-  education: 'B.Tech CSE, NIT (2023 – 2027)',
+  education: 'B.Tech CSE (AI), Parul University (2023 – 2027)',
   role: 'AI & Full-Stack Developer',
 }
 

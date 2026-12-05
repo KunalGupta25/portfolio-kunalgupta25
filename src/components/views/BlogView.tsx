@@ -1,5 +1,8 @@
 'use client'
 
+import type { BlogPost } from '@/content/blog'
+import { useContent } from '@/components/cms/Content'
+
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, CalendarDays, Clock3, Eye } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -7,7 +10,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { blogPosts, blogCategories, type BlogPost } from '@/content/blog'
 import { cn } from '@/lib/utils'
 
 /* --------------------------------- Cards ----------------------------------- */
@@ -36,7 +38,7 @@ function PostMeta({ post }: { post: BlogPost }) {
 function FeaturedPostCard({ post }: { post: BlogPost }) {
   return (
     <a
-      href={`#/blog/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${post.title} — read article`}
     >
@@ -81,7 +83,7 @@ function FeaturedPostCard({ post }: { post: BlogPost }) {
 function PostCard({ post }: { post: BlogPost }) {
   return (
     <a
-      href={`#/blog/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${post.title} — read article`}
     >
@@ -112,15 +114,17 @@ function PostCard({ post }: { post: BlogPost }) {
 /* -------------------------------- Blog view -------------------------------- */
 
 export function BlogView() {
+  const { headings, blogPosts } = useContent()
   const [category, setCategory] = useState<string>('All Posts')
 
-  const editorsPicks = useMemo(() => blogPosts.filter((p) => p.editorsPick).slice(0, 2), [])
+  const blogCategories = Array.from(new Set(blogPosts.map(p => p.category)), name => ({name, count: blogPosts.filter(p => p.category === name).length}))
+  const editorsPicks = useMemo(() => blogPosts.filter((p) => p.editorsPick).slice(0, 2), [blogPosts])
 
   const visible = useMemo(() => {
     const posts = blogPosts.filter((p) => !editorsPicks.includes(p))
     if (category === 'All Posts') return posts
     return posts.filter((p) => p.category === category)
-  }, [category, editorsPicks])
+  }, [blogPosts, category, editorsPicks])
 
   return (
     <>
@@ -129,14 +133,8 @@ export function BlogView() {
         <div className="glow-blob -top-20 right-1/4 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-12 md:pt-20">
           <Reveal>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Ideas, Learnings &amp;{' '}
-              <span className="text-primary">Builds.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Notes from building AI products, automations and side projects, including what
-              broke along the way.
-            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{headings.blog.heading}</h1>
+            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">{headings.blog.intro}</p>
           </Reveal>
         </div>
       </section>

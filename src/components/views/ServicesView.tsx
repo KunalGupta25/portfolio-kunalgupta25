@@ -1,13 +1,13 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowUpRight, Compass, Handshake, Workflow } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { serviceDetails } from '@/content/services-detail'
-import { contact } from '@/content/site'
 
 /* -------------------------------- Principles ------------------------------- */
 
@@ -35,6 +35,7 @@ const principles = [
 /* -------------------------------- Services view ---------------------------- */
 
 export function ServicesView() {
+  const { headings, services: serviceDetails, contact } = useContent()
   return (
     <>
       {/* Hero */}
@@ -42,14 +43,8 @@ export function ServicesView() {
         <div className="glow-blob -top-20 left-1/3 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Services I Offer —{' '}
-              <span className="text-primary">Build, Automate, and Scale Your Work.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Focused engagements with clear deliverables — from a fast business website to an
-              automation that runs itself.
-            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{headings.services.heading}</h1>
+            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">{headings.services.intro}</p>
           </Reveal>
         </div>
       </section>
@@ -61,7 +56,7 @@ export function ServicesView() {
             {serviceDetails.map((service) => (
               <StaggerItem key={service.slug}>
                 <a
-                  href={`#/services/${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${service.title} — view service details`}
                 >
@@ -146,10 +141,10 @@ export function ServicesView() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ArrowButton href="#/start-project" glow>
+            <ArrowButton href="/start-project" glow>
               Start Your Project
             </ArrowButton>
-            <ArrowButton href="#/book-consultation" variant="secondary">
+            <ArrowButton href="/book-consultation" variant="secondary">
               Book a Consultation
             </ArrowButton>
           </div>

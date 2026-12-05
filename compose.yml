@@ -1,0 +1,33 @@
+x-app: &app
+  build: .
+  restart: unless-stopped
+  volumes:
+    - portfolio_data:/data
+services:
+  web:
+    <<: *app
+    environment:
+      NEXTAUTH_URL: ${NEXTAUTH_URL:?Set the public site URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?Set a random session secret}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set the admin email}
+      ADMIN_PASSWORD_HASH_B64: ${ADMIN_PASSWORD_HASH_B64:?Set the base64 encoded Argon2 hash}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      N8N_WEBHOOK_TOKEN: ${N8N_WEBHOOK_TOKEN:-}
+    expose: ["3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+  notifications:
+    <<: *app
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      N8N_WEBHOOK_TOKEN: ${N8N_WEBHOOK_TOKEN:-}
+    command: ["npm","run","worker"]
+volumes:
+  portfolio_data:

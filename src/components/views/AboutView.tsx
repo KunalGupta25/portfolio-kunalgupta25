@@ -1,13 +1,15 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { Award, GraduationCap } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { certifications, education, skills, values } from '@/content/site'
 
 export function AboutView() {
+  const { about, certifications, education, skills, values } = useContent()
   return (
     <>
       {/* Hero */}
@@ -16,10 +18,10 @@ export function AboutView() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <Reveal>
             <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Hi, I&apos;m Kunal Gupta
+              {about.heading}
             </h1>
             <p className="font-display-italic mt-4 text-xl text-primary sm:text-2xl">
-              I build software that removes repetitive work.
+              {about.subtitle}
             </p>
           </Reveal>
         </div>
@@ -30,14 +32,10 @@ export function AboutView() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <Reveal className="max-w-2xl">
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-              I&apos;m a computer science undergraduate graduating in 2027, with a keen interest in AI,
-              web development, and practical automation. I focus on improving quality and impact —
-              shipping software that is genuinely useful, not just impressive on paper. Whether it&apos;s
-              a business website that converts, an AI product grounded in real data, or an automation
-              that saves a team hours every week, I care about outcomes.
+              {about.story}
             </p>
             <p className="font-display-italic mt-4 text-lg text-foreground/80">
-              I&apos;m happily lazy about repetitive work — which is exactly why I automate it.
+              {about.closing}
             </p>
           </Reveal>
         </div>
