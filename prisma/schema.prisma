@@ -1,8 +1,16 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// Prisma schema — portfolio CMS (SQLite, single-file, Dokploy volume-friendly)
+//
+// Design notes:
+// - Nested display-only arrays (screenshots, flow, metrics, workflow, blog
+//   sections, ...) are stored as JSON string columns: they are always
+//   read/written whole per parent entity and never queried individually.
+// - Lucide icons are component references in src/content; they are persisted
+//   as icon-name strings and resolved client-side via a registry map.
+// - Presentation tokens (coverGradient, glyph, gradient) are Tailwind class
+//   tokens stored verbatim; the admin UI offers preset swatches only.
+// - Singletons (ContactInfo, SiteSetting) are one-row tables.
+// - MediaAsset references are stored as plain strings (no FK) to keep the
+//   upload pipeline decoupled (media rows may outlive content rows).
 
 generator client {
   provider = "prisma-client-js"
@@ -13,20 +21,255 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+/* --------------------------------- Content -------------------------------- */
+
+model Project {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  subtitle        String
+  description     String
+  tags            String   @default("[]") // JSON string[]
+  coverGradient   String   @default("")
+  glyph           String   @default("")
+  featured        Boolean  @default(false)
+  // Detail fields (ProjectDetail)
+  category        String? // 'AI & Automation' | 'Web Apps' | 'Tools & Productivity'
+  timeline        String?
+  role            String?
+  stack           String   @default("[]") // JSON string[]
+  overview        String?
+  challenge       String?
+  challengePoints String   @default("[]") // JSON string[]
+  solution        String?
+  solutionPoints  String   @default("[]") // JSON string[]
+  screenshots     String   @default("[]") // JSON {title, caption}[]
+  flow            String   @default("[]") // JSON {label, detail}[]
+  metrics         String   @default("[]") // JSON {value, label}[]
+  liveUrl         String?
+  codeUrl         String?
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("projects")
 }
 
-model Post {
+model Service {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  tagline      String
+  description  String
+  iconName     String   @default("Globe")
+  // Detail fields (ServiceDetail)
+  whatItIs     String   @default("[]") // JSON string[]
+  whoItsFor    String   @default("[]") // JSON {audience, note}[]
+  deliverables String   @default("[]") // JSON string[]
+  process      String   @default("[]") // JSON {title, description}[]
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("services")
+}
+
+model AutomationCaseStudy {
   id        String   @id @default(cuid())
+  slug      String   @unique
   title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+  tagline   String
+  summary   String
+  tools     String   @default("[]") // JSON string[]
+  gradient  String   @default("")
+  glyph     String   @default("")
+  metrics   String   @default("[]") // JSON {value, label}[]
+  workflow  String   @default("[]") // JSON {label, detail}[]
+  inputs    String   @default("[]") // JSON string[]
+  outputs   String   @default("[]") // JSON string[]
+  benefits  String   @default("[]") // JSON string[]
+  order     Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("automation_case_studies")
+}
+
+model BlogPost {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  excerpt      String
+  category     String
+  date         String // display date, e.g. "Jan 16, 2025"
+  readTime     String
+  views        String?
+  featured     Boolean  @default(false)
+  editorsPick  Boolean  @default(false)
+  gradient     String   @default("")
+  glyph        String   @default("")
+  overview     String
+  sections     String   @default("[]") // JSON {id, heading, paragraphs[], bullets?[]}[]
+  whatYouLearn String   @default("[]") // JSON string[]
+  flowTitle    String?
+  flowSteps    String   @default("[]") // JSON string[]
+  lessons      String   @default("[]") // JSON string[]
+  published    Boolean  @default(true)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("blog_posts")
+}
+
+/* ----------------------------- Recruiter data ----------------------------- */
+
+model Skill {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   @default("General")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skills")
+}
+
+model EducationItem {
+  id          String   @id @default(cuid())
+  title       String
+  institution String
+  period      String
+  detail      String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("education_items")
+}
+
+model Certificate {
+  id           String   @id @default(cuid())
+  name         String
+  issuer       String?
+  issuedAt     String? // display date string
+  link         String?
+  mediaAssetId String? // optional uploaded proof file
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("certificates")
+}
+
+model ProofOfWork {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  link         String?
+  mediaAssetId String? // optional screenshot/demo file
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("proof_of_work")
+}
+
+/* ------------------------------ Media assets ------------------------------ */
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  kind         String // 'cv' | 'certificate' | 'proof' | 'project' | 'avatar'
+  originalName String
+  storedName   String   @unique // UUID on disk, never the user-supplied name
+  mime         String
+  size         Int
+  createdAt    DateTime @default(now())
+
+  @@map("media_assets")
+}
+
+/* ------------------------------- Singletons ------------------------------- */
+
+model ContactInfo {
+  id           String   @id @default("main") // singleton row
+  email        String
+  location     String
+  availability String
+  education    String
+  role         String
+  phone        String?
+  // Visibility flags — public API strips fields marked false
+  showEmail    Boolean  @default(true)
+  showPhone    Boolean  @default(false)
+  showLocation Boolean  @default(true)
+  showCvPublic Boolean  @default(true) // CV requires signed URL regardless
+  updatedAt    DateTime @updatedAt
+
+  @@map("contact_info")
+}
+
+model SiteSetting {
+  key       String   @id // 'site' | 'hero' | 'ideaBanner' | 'values' | 'automationMeta'
+  value     String // JSON payload, shape documented per key in seed
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+/* ----------------------------- Business data ------------------------------ */
+
+model Lead {
+  id           String   @id @default(cuid())
+  name         String
+  company      String
+  service      String
+  value        String   @default("")
+  status       String   @default("New") // New | In Progress | Qualified | Won | Lost
+  lastActivity String? // display string
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("leads")
+}
+
+model Invoice {
+  id        String   @id @default(cuid())
+  number    String   @unique
+  client    String
+  service   String   @default("")
+  project   String? // portal-facing project name (optional)
+  amount    String
+  status    String   @default("Pending") // Paid | Pending
+  issued    String?
+  due       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("invoices")
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  client    String
+  type      String
+  date      String
+  time      String
+  status    String   @default("Pending") // Confirmed | Pending
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("bookings")
+}
+
+/* --------------------------------- Auth ----------------------------------- */
+
+model Session {
+  id        String   @id @default(cuid()) // random session token
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([expiresAt])
+  @@map("sessions")
 }
