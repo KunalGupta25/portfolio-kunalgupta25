@@ -1,5 +1,7 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, Search, SearchX } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -8,19 +10,19 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { allProjects, getCategoryCounts, type ProjectCategory } from '@/content/projects'
 import { cn } from '@/lib/utils'
 
+type ProjectCategory = ReturnType<typeof useContent>['allProjects'][number]['category']
 type Filter = 'All Projects' | ProjectCategory
 
 const filters: Filter[] = ['All Projects', 'AI & Automation', 'Web Apps', 'Tools & Productivity']
 
 /* ------------------------------ Project card ------------------------------ */
 
-function ProjectGridCard({ project }: { project: (typeof allProjects)[number] }) {
+function ProjectGridCard({ project }: { project: ReturnType<typeof useContent>['allProjects'][number] }) {
   return (
     <a
-      href={`#/projects/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${project.title} — view project details`}
     >
@@ -65,9 +67,10 @@ function ProjectGridCard({ project }: { project: (typeof allProjects)[number] })
 /* -------------------------------- Projects view ---------------------------- */
 
 export function ProjectsView() {
+  const { headings, allProjects } = useContent()
   const [filter, setFilter] = useState<Filter>('All Projects')
   const [query, setQuery] = useState('')
-  const counts = useMemo(() => getCategoryCounts(), [])
+  const counts = Object.fromEntries(filters.map(f => [f, f === 'All Projects' ? allProjects.length : allProjects.filter(p => p.category === f).length]))
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -81,7 +84,7 @@ export function ProjectsView() {
         p.stack.some((s) => s.toLowerCase().includes(q))
       return matchesFilter && matchesQuery
     })
-  }, [filter, query])
+  }, [allProjects, filter, query])
 
   return (
     <>
@@ -90,14 +93,8 @@ export function ProjectsView() {
         <div className="glow-blob -top-20 right-1/4 h-56 w-56 bg-pine/15 dark:bg-brass/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-14 sm:px-6 md:pb-14 md:pt-20">
           <Reveal>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Real Projects.{' '}
-              <span className="text-primary">Real Impact.</span>
-            </h1>
-            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              From grounded AI platforms to automations that quietly save hours every week —
-              here is everything I have built and shipped.
-            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{headings.projects.heading}</h1>
+            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">{headings.projects.intro}</p>
           </Reveal>
         </div>
       </section>

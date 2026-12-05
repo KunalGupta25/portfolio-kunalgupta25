@@ -1,0 +1,18 @@
+services:
+  n8n:
+    image: n8nio/n8n:2.50.7
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${N8N_HOST:?Set the n8n hostname}
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${N8N_HOST}/
+      N8N_EDITOR_BASE_URL: https://${N8N_HOST}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set a persistent random encryption key}
+      N8N_PROXY_HOPS: 1
+      GENERIC_TIMEZONE: Asia/Kolkata
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+    expose: ["5678"]
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

@@ -220,6 +220,7 @@ model SiteSetting {
 /* ----------------------------- Business data ------------------------------ */
 
 model Lead {
+  email String?
   id           String   @id @default(cuid())
   name         String
   company      String
@@ -251,6 +252,8 @@ model Invoice {
 }
 
 model Booking {
+  email String?
+  notes String?
   id        String   @id @default(cuid())
   client    String
   type      String
@@ -272,4 +275,17 @@ model Session {
 
   @@index([expiresAt])
   @@map("sessions")
+}
+
+// Commit the notification with its enquiry so failed deliveries can be retried.
+model AutomationEvent {
+  id          String   @id
+  kind        String
+  payload     String
+  createdAt   DateTime @default(now())
+  deliveredAt DateTime?
+  leaseUntil  DateTime?
+  attempts    Int      @default(0)
+  lastError   String?
+  @@map("automation_events")
 }

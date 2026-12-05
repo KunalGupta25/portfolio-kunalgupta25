@@ -1,5 +1,8 @@
 'use client'
 
+import type { BlogPost } from '@/content/blog'
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowLeft, BookOpenText, CalendarDays, Clock3, Eye, ListTree } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,7 +11,6 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { getPostBySlug, type BlogPost } from '@/content/blog'
 import { cn } from '@/lib/utils'
 
 /* ------------------------------- Body section ------------------------------ */
@@ -44,7 +46,8 @@ function ArticleSection({ section }: { section: BlogPost['body'][number] }) {
 /* ------------------------------ Detail view -------------------------------- */
 
 export function BlogDetailView({ slug }: { slug: string }) {
-  const post = getPostBySlug(slug)
+  const { blogPosts } = useContent()
+  const post = blogPosts.find(p => p.slug === slug)
 
   if (!post) {
     return (
@@ -55,7 +58,7 @@ export function BlogDetailView({ slug }: { slug: string }) {
         <p className="max-w-md text-muted-foreground">
           Head back to the blog to browse everything I have written.
         </p>
-        <ArrowButton href="#/blog">Back to Blog</ArrowButton>
+        <ArrowButton href="/blog">Back to Blog</ArrowButton>
       </section>
     )
   }
@@ -74,7 +77,7 @@ export function BlogDetailView({ slug }: { slug: string }) {
         <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-10 sm:px-6 md:pt-14">
           <Reveal>
             <Breadcrumbs
-              items={[{ label: 'Blog', href: '#/blog' }, { label: post.title }]}
+              items={[{ label: 'Blog', href: '/blog' }, { label: post.title }]}
               className="mb-8"
             />
             <div className="flex flex-wrap gap-2">
@@ -271,7 +274,7 @@ export function BlogDetailView({ slug }: { slug: string }) {
               variant="outline"
               className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
             >
-              <a href="#/blog">
+              <a href="/blog">
                 <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
                 Back to Blog
               </a>

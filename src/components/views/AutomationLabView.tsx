@@ -1,26 +1,21 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowUpRight, PlugZap, TrendingUp } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import {
-  automationCaseStudies,
-  automationHowItWorks,
-  automationStats,
-  poweredByTools,
-  type AutomationCaseStudy,
-} from '@/content/automations'
 import { cn } from '@/lib/utils'
 
 /* ------------------------------ Case study card ---------------------------- */
 
-function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
+function AutomationCard({ caseStudy }: { caseStudy: ReturnType<typeof useContent>['automationCaseStudies'][number] }) {
   return (
     <a
-      href={`#/automation-lab/${caseStudy.slug}`}
+      href={`/automation-lab/${caseStudy.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       aria-label={`${caseStudy.title} — view workflow case study`}
     >
@@ -36,7 +31,7 @@ function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
             {caseStudy.glyph}
           </span>
           <span className="absolute right-3 top-3 rounded-full bg-black/25 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
-            {caseStudy.metrics[0].value} {caseStudy.metrics[0].label}
+            {caseStudy.metrics[0]?.value} {caseStudy.metrics[0]?.label}
           </span>
         </div>
         <CardContent className="flex flex-col gap-3 p-5">
@@ -67,6 +62,7 @@ function AutomationCard({ caseStudy }: { caseStudy: AutomationCaseStudy }) {
 /* ------------------------------ Automation lab ----------------------------- */
 
 export function AutomationLabView() {
+  const { headings, automationCaseStudies, automationStats, automationHowItWorks, poweredByTools } = useContent()
   return (
     <>
       {/* Hero */}
@@ -75,21 +71,15 @@ export function AutomationLabView() {
         <div className="glow-blob bottom-0 left-1/4 h-48 w-48 bg-brass/15 dark:bg-bronze/20" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Business Workflows with{' '}
-              <span className="text-primary">n8n, Zapier &amp; AI</span>
-            </h1>
-            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              I connect your tools into workflows that run themselves — saving real hours every
-              week, reliably and repeatably.
-            </p>
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{headings.automations.heading}</h1>
+            <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">{headings.automations.intro}</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ArrowButton href="#/start-project" glow>
+              <ArrowButton href="/start-project" glow>
                 Implement This Workflow
               </ArrowButton>
-              <ArrowButton href="#/services/ai-automation" variant="secondary">
+              <ArrowButton href="/services/ai-automation" variant="secondary">
                 About the AI Automation Service
               </ArrowButton>
             </div>
