@@ -149,7 +149,6 @@ export const allProjects: ProjectDetail[] = [
       { value: 'Schema', label: 'Structured data for search engines' },
       { value: 'Email + WhatsApp', label: 'Enquiry routing built in' },
     ],
-    liveUrl: '#/projects',
   },
   {
     ...noterootBase,
@@ -158,7 +157,7 @@ export const allProjects: ProjectDetail[] = [
     role: 'Product Developer',
     stack: ['React', 'IndexedDB', 'Local LLMs', 'PWA'],
     overview:
-      'NoteRootAI is an office-first knowledge management app that captures, organizes and connects ideas with AI. It is offline-first by design: notes live on the device, sync when a connection is available, and AI features degrade gracefully so work never stops.',
+      'NoteRootAI is an offline-first knowledge management app that captures, organizes and connects ideas with AI. It is offline-first by design: notes live on the device, sync when a connection is available, and AI features degrade gracefully so work never stops.',
     challenge:
       'Cloud-only note tools fail exactly when work gets hard — on flights, in dead zones, on restricted office networks. Teams also hesitate to put internal knowledge into yet another third-party cloud.',
     challengePoints: [
@@ -574,7 +573,7 @@ export const allProjects: ProjectDetail[] = [
       { value: 'One login', label: 'Projects, files, invoices and support' },
       { value: 'Demo', label: 'Try the experience in this portfolio' },
     ],
-    liveUrl: '#/portal',
+    liveUrl: '/portal',
   },
 ]
 

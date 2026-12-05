@@ -1,9 +1,10 @@
 'use client'
 
-import { LegalPage, type LegalSectionData } from '@/components/site/LegalPage'
-import { contact } from '@/content/site'
+import { useContent } from '@/components/cms/Content'
 
-const sections: LegalSectionData[] = [
+import { LegalPage, type LegalSectionData } from '@/components/site/LegalPage'
+
+const sectionsFor = (email: string): LegalSectionData[] => [
   {
     id: 'overview',
     title: 'Overview',
@@ -64,11 +65,12 @@ const sections: LegalSectionData[] = [
     id: 'contact',
     title: 'Contact',
     paragraphs: [
-      `Questions about this policy, or any request under "Your Rights", can be sent to ${contact.email}. I aim to respond within 24 hours on working days.`,
+      `Questions about this policy, or any request under "Your Rights", can be sent to ${email || 'the contact form'}. I aim to respond within 24 hours on working days.`,
     ],
   },
 ]
 
 export function PrivacyView() {
-  return <LegalPage title="Privacy Policy" updated="Jan 16, 2025" sections={sections} />
+  const { contact } = useContent()
+  return <LegalPage title="Privacy Policy" updated="Jan 16, 2025" sections={sectionsFor(contact.email)} />
 }

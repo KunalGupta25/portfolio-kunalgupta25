@@ -1,5 +1,7 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowUpRight, Bot, Calendar, Code2, Download, Globe, Sparkles, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -7,7 +9,6 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { heroCopy, projects, services } from '@/content/site'
 import { cn } from '@/lib/utils'
 
 /* ------------------------------ Hero visual ------------------------------- */
@@ -66,10 +67,10 @@ function HeroIllustration() {
 
 /* ------------------------------ Project card ------------------------------ */
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+function ProjectCard({ project }: { project: ReturnType<typeof useContent>['projects'][number] }) {
   return (
     <a
-      href={`#/projects/${project.slug}`}
+      href={`/projects/${project.slug}`}
       className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
       aria-label={`${project.title} — view project details`}
     >
@@ -113,6 +114,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 /* -------------------------------- Home view ------------------------------- */
 
 export function HomeView() {
+  const { heroCopy, projects, services, contact, recruiter } = useContent()
   return (
     <>
       {/* Hero */}
@@ -143,23 +145,21 @@ export function HomeView() {
                   className="rounded-full px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
                 >
                   <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                  Available for projects and roles
+                  {contact.availability}
                 </Badge>
               </div>
             </Reveal>
             <Reveal delay={0.2}>
               <div className="flex flex-wrap items-center gap-3">
-                <ArrowButton href="#/start-project" glow>
+                <ArrowButton href="/start-project" glow>
                   Discuss Your Project
                 </ArrowButton>
-                <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">
-                  <a href="#/recruiters">
-                    <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                {recruiter.cvUrl && <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium"><a href={recruiter.cvUrl}><Download className="mr-2 h-4 w-4" aria-hidden="true" />
                     View CV
                   </a>
-                </Button>
+                </Button>}
                 <Button asChild variant="ghost" className="h-11 rounded-lg px-5 font-medium">
-                  <a href="#/recruiters">
+                  <a href="/recruiters">
                     <UserRound className="mr-2 h-4 w-4" aria-hidden="true" />
                     Recruiter Profile
                   </a>
@@ -185,7 +185,7 @@ export function HomeView() {
             {services.map((service) => (
               <StaggerItem key={service.slug}>
                 <a
-                  href={`#/services/${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${service.title} — learn more`}
                 >
@@ -224,7 +224,7 @@ export function HomeView() {
               </p>
             </div>
             <Button asChild variant="outline" className="h-11 rounded-lg px-5 font-medium">
-              <a href="#/projects">
+              <a href="/projects">
                 <Code2 className="mr-2 h-4 w-4" aria-hidden="true" />
                 View All Projects
               </a>

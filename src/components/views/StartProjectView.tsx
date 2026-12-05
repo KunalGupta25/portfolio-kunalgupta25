@@ -1,5 +1,7 @@
 'use client'
 
+import {useEnquiry} from '@/hooks/useEnquiry'
+
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import {
@@ -177,6 +179,9 @@ function AnswerRow({ label, value }: { label: string; value: string }) {
 /* ------------------------------- Wizard view ------------------------------ */
 
 export function StartProjectView() {
+  const {send,sending}=useEnquiry()
+  const [name,setName]=useState('')
+  const [email,setEmail]=useState('')
   const [brief, setBrief] = useState<BriefData>(DEFAULT_BRIEF)
   const [step, setStep] = useState(0)
   const [attempted, setAttempted] = useState(false)
@@ -254,7 +259,8 @@ export function StartProjectView() {
     if (step < STEPS.length - 1) goTo(step + 1)
   }
 
-  const handleSubmitBrief = () => {
+  const handleSubmitBrief = async () => {
+    if (!await send({kind:'brief',name,email,brief})) return
     setSubmitted(true)
     try {
       window.localStorage.removeItem(STORAGE_KEY)
@@ -290,7 +296,7 @@ export function StartProjectView() {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button asChild className="cta-glow h-11 rounded-lg px-5 font-medium">
-                  <a href="#/book-consultation">
+                  <a href="/book-consultation">
                     Book a Consultation
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </a>
@@ -762,6 +768,7 @@ export function StartProjectView() {
                 <h2 className="sr-only">{stepTitles[step]}</h2>
                 {stepContent}
 
+                {isLast && (<div className="my-4 grid gap-3 sm:grid-cols-2"><label>Your name<input className="block w-full rounded border p-2" autoComplete="name" maxLength={200} value={name} onChange={e=>setName(e.target.value)} required/></label><label>Reply email<input className="block w-full rounded border p-2" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label></div>)}
                 {/* Footer actions */}
                 <div className="mt-8 flex flex-col gap-3 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
                   {step === 0 ? (
@@ -786,7 +793,7 @@ export function StartProjectView() {
 
                   {isLast ? (
                     <Button
-                      onClick={handleSubmitBrief}
+                      disabled={sending || !name.trim() || !email.trim()} onClick={handleSubmitBrief}
                       className="cta-glow h-11 rounded-lg px-6 font-medium"
                     >
                       Submit Project Brief

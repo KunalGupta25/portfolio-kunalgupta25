@@ -1,5 +1,7 @@
 'use client'
 
+import {useEnquiry} from '@/hooks/useEnquiry'
+
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import {
@@ -115,6 +117,9 @@ interface Booking {
 }
 
 export function BookConsultationView() {
+  const {send,sending}=useEnquiry()
+  const [name,setName]=useState('')
+  const [email,setEmail]=useState('')
   const now = useMemo(() => new Date(), [])
   const [callType, setCallType] = useState('')
   const [viewYear, setViewYear] = useState(now.getFullYear())
@@ -147,10 +152,12 @@ export function BookConsultationView() {
 
   const ready = Boolean(callType && selectedDate && selectedTime)
 
-  const book = () => {
+  const book = async () => {
     if (!callType || !selectedDate || !selectedTime) return
+    const date = [selectedDate.getFullYear(),String(selectedDate.getMonth()+1).padStart(2,'0'),String(selectedDate.getDate()).padStart(2,'0')].join('-')
+    if (!await send({kind:'booking',name,email,type:callType,date,time:selectedTime,notes})) return
     setBooking({ type: callType, date: selectedDate, time: selectedTime, notes })
-    toast.success('Consultation booked — a calendar invite is on its way.')
+    toast.success('Consultation request received.')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -178,10 +185,10 @@ export function BookConsultationView() {
               </span>
               <div>
                 <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  You&apos;re booked
+                  Consultation requested
                 </h1>
                 <p className="mt-2 text-muted-foreground">
-                  A calendar invite with the call link will arrive by email shortly.
+                  Your preferred slot has been saved. I will email you to confirm availability.
                 </p>
               </div>
 
@@ -212,7 +219,7 @@ export function BookConsultationView() {
 
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Button asChild className="cta-glow h-11 rounded-lg px-5 font-medium">
-                  <a href="#/start-project">
+                  <a href="/start-project">
                     Start Your Project
                     <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </a>
@@ -503,13 +510,14 @@ export function BookConsultationView() {
                       'Select a call type, date, and time to continue.'
                     )}
                   </p>
+                  <div className="my-4 grid gap-3 sm:grid-cols-2"><label>Your name<input className="block w-full rounded border p-2" autoComplete="name" maxLength={200} value={name} onChange={e=>setName(e.target.value)} required/></label><label>Reply email<input className="block w-full rounded border p-2" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label></div>
                   <Button
                     onClick={book}
-                    disabled={!ready}
+                    disabled={!ready || sending || !name.trim() || !email.trim()}
                     className="cta-glow h-11 rounded-lg px-6 font-medium"
                   >
                     <ScrollText className="mr-2 h-4 w-4" aria-hidden="true" />
-                    Book Consultation
+                    Request Consultation
                   </Button>
                 </div>
               </CardContent>

@@ -1,5 +1,7 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowUpRight, Award, Briefcase, Calendar, Download, GraduationCap, MapPin, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -9,11 +11,7 @@ import { Separator } from '@/components/ui/separator'
 import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
-import { certifications, contact, education, projects, skills } from '@/content/site'
 
-const cvToast = () => toast.info('CV download will be live on the production site')
-
-const featuredRecruiterProjects = projects.slice(0, 3)
 
 function AtAGlanceRow({
   icon: Icon,
@@ -36,6 +34,7 @@ function AtAGlanceRow({
 }
 
 export function RecruitersView() {
+  const { heroCopy, recruiter, certifications, contact, education, projects, skills } = useContent()
   return (
     <>
       {/* Hero */}
@@ -47,29 +46,17 @@ export function RecruitersView() {
               Recruiter Profile
             </h1>
             <p className="font-display-italic mt-3 text-xl text-primary sm:text-2xl">
-              Kunal Gupta — AI &amp; Full-Stack Developer
+              {heroCopy.name} — {contact.role}
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-              A computer science undergraduate at NIT (graduating 2027) who builds websites, AI
-              applications, and automations that save real hours every week. I move fast, ship
-              end-to-end, and keep quality high — from database schema to deployed product.
+              {recruiter.intro}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <ArrowButton onClick={cvToast}>
-                <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-                View CV
-              </ArrowButton>
-              <Button
-                variant="outline"
-                onClick={cvToast}
-                className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
-              >
-                Download CV
-              </Button>
+              {recruiter.cvUrl && <Button asChild><a href={recruiter.cvUrl}>View CV</a></Button>}
             </div>
           </Reveal>
         </div>
@@ -164,10 +151,10 @@ export function RecruitersView() {
             <p className="mt-2 text-muted-foreground">Three projects that show range — click any card for the full case study.</p>
           </Reveal>
           <Stagger className="mt-8 grid gap-6 md:grid-cols-3">
-            {featuredRecruiterProjects.map((project) => (
+            {projects.slice(0, 3).map((project) => (
               <StaggerItem key={project.slug}>
                 <a
-                  href={`#/projects/${project.slug}`}
+                  href={`/projects/${project.slug}`}
                   className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={`${project.title} — view case study`}
                 >
@@ -201,7 +188,7 @@ export function RecruitersView() {
             <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
               <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
               More projects and a full case-study archive live on the{' '}
-              <a href="#/projects" className="font-medium text-primary underline-offset-4 hover:underline">
+              <a href="/projects" className="font-medium text-primary underline-offset-4 hover:underline">
                 Projects page
               </a>
               .

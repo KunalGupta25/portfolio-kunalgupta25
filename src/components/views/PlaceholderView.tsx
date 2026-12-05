@@ -33,14 +33,14 @@ export function PlaceholderView({ route }: PlaceholderViewProps) {
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
             <Button asChild className="cta-glow h-11 rounded-lg px-5 font-medium">
-              <a href="#/home">Back to Home</a>
+              <a href="/">Back to Home</a>
             </Button>
             <Button
               asChild
               variant="outline"
               className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
             >
-              <a href="#/projects">View Projects</a>
+              <a href="/projects">View Projects</a>
             </Button>
           </div>
         </Reveal>

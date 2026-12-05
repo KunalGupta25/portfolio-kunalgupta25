@@ -55,7 +55,9 @@ export async function verifyAdminCredentials(
   password: string,
 ): Promise<{ email: string } | null> {
   const expectedEmail = adminEmail()
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH_B64
+    ? Buffer.from(process.env.ADMIN_PASSWORD_HASH_B64, 'base64').toString('utf8')
+    : process.env.ADMIN_PASSWORD_HASH
 
   if (!expectedEmail || !passwordHash) {
     console.error(

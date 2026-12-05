@@ -1,5 +1,7 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowUpRight, FlaskConical, GraduationCap, Hammer, Microscope, Puzzle, Workflow } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
@@ -44,48 +46,10 @@ const labSections = [
   },
 ]
 
-interface FeaturedExperiment {
-  title: string
-  tags: string[]
-  description: string
-  href: string
-  gradient: string
-  glyph: string
-}
-
-const featuredExperiments: FeaturedExperiment[] = [
-  {
-    title: 'Agentic Research Assistant',
-    tags: ['RAG'],
-    description:
-      'An agent that researches a topic end to end, searching sources, extracting findings with per-claim citations, and assembling a structured brief.',
-    href: '#/projects/agentic-research-assistant',
-    gradient: 'from-brass via-bronze to-ink',
-    glyph: '<research/>',
-  },
-  {
-    title: 'Personal Knowledge Agent',
-    tags: ['MCP', 'Knowledge'],
-    description:
-      'A personal AI agent connected to my notes, highlights and project docs through MCP, with grounded answers from my own knowledge base.',
-    href: '#/projects/personal-knowledge-agent',
-    gradient: 'from-bronze via-brass to-night',
-    glyph: '<agent/>',
-  },
-  {
-    title: 'AI Coding Companion',
-    tags: ['Tools', 'VS Code', 'Agents'],
-    description:
-      'An editor-integrated assistant experiment exploring tool use and agentic coding patterns; read the write-up on the blog.',
-    href: '#/blog/idea-to-prototype-ai-workflows',
-    gradient: 'from-ink via-pine to-fir',
-    glyph: '<companion/>',
-  },
-]
-
 /* --------------------------------- AI Lab view ------------------------------ */
 
 export function AILabView() {
+  const { aiLab } = useContent()
   return (
     <>
       {/* Hero */}
@@ -95,12 +59,10 @@ export function AILabView() {
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:px-6 md:pb-16 md:pt-20">
           <Reveal>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Experiments, Tools &amp;{' '}
-              <span className="text-primary">Research.</span>
+              {aiLab.heading}
             </h1>
             <p className="mt-4 max-w-2xl font-display-italic text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              A working lab where AI ideas get tested in the open: every experiment documented,
-              every demo shippable.
+              {aiLab.intro}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -157,7 +119,7 @@ export function AILabView() {
             </p>
           </Reveal>
           <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
-            {featuredExperiments.map((experiment) => (
+            {aiLab.experiments.map((experiment) => (
               <StaggerItem key={experiment.title}>
                 <a
                   href={experiment.href}
@@ -218,8 +180,8 @@ export function AILabView() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ArrowButton href="#/projects/ai-experiments">View the Experiments Project</ArrowButton>
-            <ArrowButton href="#/blog" variant="secondary">
+            <ArrowButton href="/projects/ai-experiments">View the Experiments Project</ArrowButton>
+            <ArrowButton href="/blog" variant="secondary">
               Read the Blog
             </ArrowButton>
           </div>

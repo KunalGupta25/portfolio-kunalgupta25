@@ -1,8 +1,10 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { useState } from 'react'
 import { Menu, Moon, Sun } from 'lucide-react'
-import { useTheme } from 'next-themes'
+import { useTheme } from '@/components/providers'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -11,8 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import { useHashRoute } from '@/hooks/useHashRoute'
-import { navLinks } from '@/content/site'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 function ThemeToggle({ className }: { className?: string }) {
@@ -45,12 +46,13 @@ function BrandGlyph() {
 }
 
 export function Navbar() {
-  const { path } = useHashRoute()
-  const active = path === '' ? 'home' : path.split('/')[1]
+  const { navLinks } = useContent()
+  const path = usePathname()
+  const active = path.split('/')[1]
   const [open, setOpen] = useState(false)
 
   const linkCls = (href: string) => {
-    const seg = href.replace('#/', '')
+    const seg = href.replace('/', '')
     const isActive = seg === active
     return cn(
       'relative rounded-lg px-3 py-2 text-sm font-medium transition-colors',
@@ -67,7 +69,7 @@ export function Navbar() {
         aria-label="Main navigation"
       >
         {/* Brand */}
-        <a href="#/home" className="flex items-center gap-2.5" aria-label="kunalgupta25.me home">
+        <a href="/" className="flex items-center gap-2.5" aria-label="kunalgupta25.me home">
           <BrandGlyph />
           <span className="flex flex-col leading-tight">
             <span className="font-mono text-sm font-semibold tracking-tight">kunalgupta25.me</span>
@@ -79,7 +81,7 @@ export function Navbar() {
         <ul className="hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={linkCls(link.href)} aria-current={link.href.replace('#/', '') === active ? 'page' : undefined}>
+              <a href={link.href} className={linkCls(link.href)} aria-current={link.href.replace('/', '') === active ? 'page' : undefined}>
                 {link.label}
               </a>
             </li>
@@ -90,7 +92,7 @@ export function Navbar() {
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
           <Button asChild className="cta-glow h-11 rounded-lg px-4 font-medium">
-            <a href="#/start-project">Discuss Your Project</a>
+            <a href="/start-project">Discuss Your Project</a>
           </Button>
         </div>
 
@@ -118,7 +120,7 @@ export function Navbar() {
                       onClick={() => setOpen(false)}
                       className={cn(
                         'flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors',
-                        link.href.replace('#/', '') === active
+                        link.href.replace('/', '') === active
                           ? 'bg-primary/10 text-primary'
                           : 'text-foreground/75 hover:bg-foreground/5 hover:text-foreground',
                       )}
@@ -130,7 +132,7 @@ export function Navbar() {
               </ul>
               <div className="mt-4 px-2">
                 <Button asChild className="cta-glow h-11 w-full rounded-lg font-medium">
-                  <a href="#/start-project" onClick={() => setOpen(false)}>
+                  <a href="/start-project" onClick={() => setOpen(false)}>
                     Discuss Your Project
                   </a>
                 </Button>

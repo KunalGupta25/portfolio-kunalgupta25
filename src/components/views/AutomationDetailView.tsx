@@ -1,5 +1,7 @@
 'use client'
 
+import { useContent } from '@/components/cms/Content'
+
 import { ArrowLeft, Check, Inbox, SendHorizontal, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,11 +10,11 @@ import { Reveal, Stagger, StaggerItem } from '@/components/site/Reveal'
 import { ArrowButton } from '@/components/site/Buttons'
 import { IdeaBanner } from '@/components/site/IdeaBanner'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
-import { getAutomationBySlug } from '@/content/automations'
 import { cn } from '@/lib/utils'
 
 export function AutomationDetailView({ slug }: { slug: string }) {
-  const study = getAutomationBySlug(slug)
+  const { automationCaseStudies } = useContent()
+  const study = automationCaseStudies.find(p => p.slug === slug)
 
   if (!study) {
     return (
@@ -23,7 +25,7 @@ export function AutomationDetailView({ slug }: { slug: string }) {
         <p className="max-w-md text-muted-foreground">
           Browse the Automation Lab to see the workflows I have shipped.
         </p>
-        <ArrowButton href="#/automation-lab">Back to Automation Lab</ArrowButton>
+        <ArrowButton href="/automation-lab">Back to Automation Lab</ArrowButton>
       </section>
     )
   }
@@ -37,7 +39,7 @@ export function AutomationDetailView({ slug }: { slug: string }) {
           <Reveal>
             <Breadcrumbs
               items={[
-                { label: 'Automation Lab', href: '#/automation-lab' },
+                { label: 'Automation Lab', href: '/automation-lab' },
                 { label: study.title },
               ]}
               className="mb-8"
@@ -64,10 +66,10 @@ export function AutomationDetailView({ slug }: { slug: string }) {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ArrowButton href="#/start-project" glow>
+              <ArrowButton href="/start-project" glow>
                 Implement This Workflow
               </ArrowButton>
-              <ArrowButton href="#/contact" variant="secondary">
+              <ArrowButton href="/contact" variant="secondary">
                 Discuss Your Use Case
               </ArrowButton>
             </div>
@@ -209,7 +211,7 @@ export function AutomationDetailView({ slug }: { slug: string }) {
               variant="outline"
               className="h-11 rounded-lg border-primary/40 px-5 font-medium text-primary hover:bg-primary/10"
             >
-              <a href="#/automation-lab">
+              <a href="/automation-lab">
                 <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
                 Back to Automation Lab
               </a>
