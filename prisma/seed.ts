@@ -79,7 +79,8 @@ async function seedProjects() {
 
 async function seedServices() {
   await prisma.service.deleteMany()
-  for (const [i, s] of services.entries())
+  for (const [i, s] of services.entries()) {
+    const detail = serviceDetails.find((d) => d.slug === s.slug)
     await prisma.service.create({
       data: {
         slug: s.slug,
@@ -94,6 +95,7 @@ async function seedServices() {
         order: i,
       },
     })
+  }
   console.log(`  services: ${services.length}`)
 }
 
@@ -118,15 +120,23 @@ async function seedAutomations() {
       },
     })
   }
-  const automationMeta = JSON.stringify({
-    stats: automationStats,
-    howItWorks: automationHowItWorks,
-    poweredBy: poweredByTools,
-  })
   await prisma.siteSetting.upsert({
     where: { key: 'automationMeta' },
-    update: { value: automationMeta },
-    create: { key: 'automationMeta', value: automationMeta },
+    update: {
+      value: JSON.stringify({
+        stats: automationStats,
+        howItWorks: automationHowItWorks,
+        poweredBy: poweredByTools,
+      }),
+    },
+    create: {
+      key: 'automationMeta',
+      value: JSON.stringify({
+        stats: automationStats,
+        howItWorks: automationHowItWorks,
+        poweredBy: poweredByTools,
+      }),
+    },
   })
   console.log(`  automation case studies: ${automationCaseStudies.length} + meta setting`)
 }
@@ -163,24 +173,21 @@ async function seedBlog() {
 
 async function seedRecruiter() {
   await prisma.skill.deleteMany()
-  for (const [i, name] of skills.entries())
+  for (const [i, name] of skills.entries()) {
     await prisma.skill.create({ data: { name, category: 'General', order: i } })
+  }
 
   await prisma.educationItem.deleteMany()
-  for (const [i, e] of education.entries())
+  for (const [i, e] of education.entries()) {
     await prisma.educationItem.create({
-      data: {
-        title: e.title,
-        institution: e.institution,
-        period: e.period,
-        detail: e.detail,
-        order: i,
-      },
+      data: { title: e.title, institution: e.institution, period: e.period, detail: e.detail, order: i },
     })
+  }
 
   await prisma.certificate.deleteMany()
-  for (const [i, name] of certifications.entries())
+  for (const [i, name] of certifications.entries()) {
     await prisma.certificate.create({ data: { name, order: i } })
+  }
 
   await prisma.contactInfo.upsert({
     where: { id: 'main' },
@@ -198,12 +205,14 @@ async function seedRecruiter() {
       availability: contact.availability,
       education: contact.education,
       role: contact.role,
+      showEmail: true,
+      showPhone: false,
+      showLocation: true,
+      showCvPublic: true,
     },
   })
 
-  console.log(
-    `  skills: ${skills.length}, education: ${education.length}, certificates: ${certifications.length}, contact: 1`,
-  )
+  console.log(`  skills: ${skills.length}, education: ${education.length}, certificates: ${certifications.length}, contact: 1`)
 }
 
 async function seedSettings() {
@@ -222,11 +231,7 @@ async function seedSettings() {
     { key: 'ideaBanner', value: ideaBannerCopy },
     {
       key: 'values',
-      value: values.map((v, i) => ({
-        title: v.title,
-        description: v.description,
-        iconName: VALUE_ICONS[i] ?? 'Target',
-      })),
+      value: values.map((v, i) => ({ title: v.title, description: v.description, iconName: VALUE_ICONS[i] ?? 'Target' })),
     },
   ]
   for (const s of settings) {
@@ -273,14 +278,7 @@ async function seedBusiness() {
   await prisma.booking.deleteMany()
   for (const b of adminBookings) {
     await prisma.booking.create({
-      data: {
-        id: b.id,
-        client: b.client,
-        type: b.type,
-        date: b.date,
-        time: b.time,
-        status: b.status,
-      },
+      data: { id: b.id, client: b.client, type: b.type, date: b.date, time: b.time, status: b.status },
     })
   }
 
